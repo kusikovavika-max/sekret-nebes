@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Секрет небес — лор вселенной</title>
+<meta name="description" content="Фанатский справочник по вселенной «Секрет небес» из «Клуба Романтики»: ангелы, демоны, Земля после конца света, персонажи и хронология историй.">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 120'%3E%3Cpath d='M45 10 L15 60 L45 110 L75 60 Z' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Alegreya+Sans:wght@400;500&display=swap">
+<style>
+/* Базовые переменные (Светлая / Небесная тема) */
+:root {
+  --bg: #f0f5fa;
+  --bg2: #ffffff;
+  --bg3: #e1eaf2;
+  --ink: #1a2a3a;
+  --muted: #5a6a7a;
+  --hi: #1a5a9a;
+  --lo: #8aa2b8;
+  --line: #c0d0e0;
+  --accent: #2a7abf;
+}
+
+/* Черно-бардовая тема (Применяется к body, если вкладка темная) */
+body.dark-theme {
+  --bg: #0a0508;
+  --bg2: #140810;
+  --bg3: #1a0a12;
+  --ink: #f0e0e0;
+  --muted: #a08090;
+  --hi: #cc3333;
+  --lo: #664455;
+  --line: #331a22;
+  --accent: #8b0000;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 18px/1.6 "Alegreya Sans", system-ui, sans-serif;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* Фон с ангельскими и демоническими крыльями */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(42, 122, 191, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(139, 0, 0, 0.05) 0%, transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M-20 100 Q50 20 100 100 Q50 180 -20 100 Z' fill='%232a7abf' opacity='0.03'/%3E%3Cpath d='M220 100 Q150 20 100 100 Q150 180 220 100 Z' fill='%238b0000' opacity='0.03'/%3E%3C/svg%3E");
+  background-size: cover, cover, 800px 800px;
+  background-position: center, center, center;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+body.dark-theme::before {
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(139, 0, 0, 0.1) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(0, 0, 0, 0.2) 0%, transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M-20 100 Q50 20 100 100 Q50 180 -20 100 Z' fill='%238b0000' opacity='0.05'/%3E%3Cpath d='M220 100 Q150 20 100 100 Q150 180 220 100 Z' fill='%23ffffff' opacity='0.02'/%3E%3C/svg%3E");
+}
+
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 22px; position: relative; z-index: 1; }
+
+header {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  transition: background 0.5s ease, border-color 0.5s ease;
+}
+.hero { padding: 64px 22px 36px; max-width: 860px; margin: 0 auto; text-align: center; }
+h1 {
+  font: 700 clamp(44px, 9vw, 76px)/1.02 "Cormorant Garamond", Georgia, serif;
+  margin: 0 0 16px;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  transition: color 0.5s ease;
+}
+h1 .l { color: var(--hi); }
+h1 .d { color: var(--lo); font-weight: 500; }
+.lead { max-width: 34em; color: var(--muted); margin: 0 auto; font-size: 19px; transition: color 0.5s ease; }
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 22px 10px;
+  justify-content: center;
+}
+.tabs button {
+  font: 500 16px "Alegreya Sans", system-ui, sans-serif;
+  color: var(--muted);
+  background: none;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.tabs button[aria-selected="true"] {
+  color: var(--hi);
+  background: var(--bg);
+  border-color: var(--line);
+  box-shadow: inset 0 -3px 0 0 var(--accent);
+}
+.tabs button:hover { color: var(--hi); background: rgba(0,0,0,0.03); }
+
+h2 { font: 700 36px/1.15 "Cormorant Garamond", Georgia, serif; margin: 40px 0 16px; color: var(--hi); text-align: center; letter-spacing: 1px; transition: color 0.5s ease; }
+h3.sub { font: 700 26px "Cormorant Garamond", Georgia, serif; color: var(--hi); margin: 40px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--line); text-align: center; transition: color 0.5s ease, border-color 0.5s ease; }
+p { margin: 0 0 14px; max-width: 40em; color: var(--muted); transition: color 0.5s ease; }
+.meta { color: var(--lo); font-size: 15px; margin: -4px 0 12px; text-align: center; transition: color 0.5s ease; }
+.count { color: var(--lo); font-weight: 400; font-size: 16px; margin-left: 8px; }
+
+.search {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto 24px;
+  padding: 12px 16px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--bg3);
+  border: 1px solid var(--line);
+  transition: all 0.3s;
+}
+.search:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(42,122,191,0.1); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 20px; margin: 6px 0 10px; }
+
+/* Базовая карточка (светлая) */
+.c {
+  border: 1px solid var(--line);
+  background: var(--bg2);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+}
+.c:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 8px 16px rgba(0,0,0,0.1); }
+.c img, .c svg { display: block; width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; background: var(--bg3); }
+.c div { padding: 12px 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.c h4 { margin: 0; font: 700 20px/1.2 "Cormorant Garamond", Georgia, serif; color: var(--hi); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.c p { margin: 0; font-size: 14px; line-height: 1.4; color: var(--muted); }
+
+/* Карточка ДЕМОНА (принудительно темная) */
+.c.demon-card {
+  --bg: #0a0508;
+  --bg2: #140810;
+  --bg3: #1a0a12;
+  --ink: #f0e0e0;
+  --muted: #a08090;
+  --hi: #cc3333;
+  --lo: #664455;
+  --line: #331a22;
+  --accent: #8b0000;
+  border: 1px solid var(--line);
+  background: var(--bg2);
+}
+.c.demon-card h4 { color: var(--hi); }
+.c.demon-card p { color: var(--muted); }
+
+.badge {
+  display: inline-block;
+  font: 500 10px/1 "Alegreya Sans", sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fff;
+  border: none;
+  padding: 3px 6px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.badge.rom { background: #bf7a7a; color: #fff; }
+
+ol.tl { list-style: none; margin: 24px 0 0; padding: 0; border-left: 2px solid var(--line); }
+ol.tl li { position: relative; padding: 0 0 24px 24px; }
+ol.tl li::before { content: ""; position: absolute; left: -8px; top: 10px; width: 14px; height: 14px; background: var(--bg2); border: 2px solid var(--accent); border-radius: 50%; }
+ol.tl b { font: 700 22px "Cormorant Garamond", Georgia, serif; color: var(--hi); display: block; margin-bottom: 4px; }
+ol.tl p { margin: 0; color: var(--muted); }
+.note { margin: 40px 0 0; padding: 20px 24px; background: var(--bg2); border: 1px solid var(--line); font-size: 15px; color: var(--muted); max-width: none; text-align: center; border-left: 4px solid var(--accent); transition: all 0.5s ease; }
+[hidden] { display: none !important; }
+footer { padding: 48px 0 64px; color: var(--lo); font-size: 15px; text-align: center; border-top: 1px solid var(--line); margin-top: 40px; transition: all 0.5s ease; }
+
+#toTop { position: fixed; right: 24px; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 20; width: 48px; height: 48px; border: 1px solid var(--line); background: var(--bg2); color: var(--ink); cursor: pointer; display: none; align-items: center; justify-content: center; font-size: 24px; line-height: 1; transition: all 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+#toTop:hover { background: var(--bg3); border-color: var(--accent); }
+#toTop[data-show="1"] { display: flex; }
+</style>
+</head>
+<body>
+
+<!-- БАЗА СИЛУЭТОВ ПЕРСОНАЖЕЙ И ЛОКАЦИЙ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-angel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a7abf"/>
+      <stop offset="100%" stop-color="#1a5a9a"/>
+    </linearGradient>
+    <linearGradient id="g-demon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b0000"/>
+      <stop offset="100%" stop-color="#4a0000"/>
+    </linearGradient>
+    <linearGradient id="g-neutral" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7a7a7a"/>
+      <stop offset="100%" stop-color="#3a3a3a"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Персонажи -->
+  <symbol id="p-default" viewBox="0 0 100 120"><circle cx="50" cy="40" r="20" fill="url(#g-neutral)"/><path d="M10 120 Q50 70 90 120 Z" fill="url(#g-neutral)"/></symbol>
+  <symbol id="p-angel" viewBox="0 0 100 120"><path d="M20 30 Q0 50 20 70 Z" fill="url(#g-angel)" opacity="0.6"/><path d="M80 30 Q100 50 80 70 Z" fill="url(#g-angel)" opacity="0.6"/><circle cx="50" cy="35" r="18" fill="url(#g-angel)"/><path d="M15 120 Q50 75 85 120 Z" fill="url(#g-angel)"/><circle cx="50" cy="10" r="6" fill="none" stroke="#fff" stroke-width="2" opacity="0.5"/></symbol>
+  <symbol id="p-demon" viewBox="0 0 100 120"><path d="M25 20 L15 5 L35 25 Z" fill="url(#g-demon)"/><path d="M75 20 L85 5 L65 25 Z" fill="url(#g-demon)"/><circle cx="50" cy="35" r="18" fill="url(#g-demon)"/><path d="M15 120 Q50 75 85 120 Z" fill="url(#g-demon)"/><path d="M35 45 Q50 55 65 45" fill="none" stroke="#fff" stroke-width="1" opacity="0.3"/></symbol>
+  <symbol id="p-hybrid" viewBox="0 0 100 120"><path d="M25 20 L15 5 L35 25 Z" fill="url(#g-neutral)"/><path d="M75 20 L85 5 L65 25 Z" fill="url(#g-neutral)"/><path d="M20 30 Q0 50 20 70 Z" fill="url(#g-neutral)" opacity="0.5"/><path d="M80 30 Q100 50 80 70 Z" fill="url(#g-neutral)" opacity="0.5"/><circle cx="50" cy="35" r="18" fill="url(#g-neutral)"/><path d="M15 120 Q50 75 85 120 Z" fill="url(#g-neutral)"/></symbol>
+  <symbol id="p-hood" viewBox="0 0 100 120"><path d="M50 10 Q20 10 20 40 L20 70 L80 70 L80 40 Q80 10 50 10 Z" fill="url(#g-neutral)"/><circle cx="50" cy="45" r="12" fill="#000" opacity="0.4"/><path d="M25 120 Q50 80 75 120 Z" fill="url(#g-neutral)"/></symbol>
+  <symbol id="p-wings" viewBox="0 0 100 120"><path d="M30 40 Q5 60 10 90 Q25 70 40 60 Z" fill="url(#g-angel)"/><path d="M70 40 Q95 60 90 90 Q75 70 60 60 Z" fill="url(#g-angel)"/><circle cx="50" cy="40" r="18" fill="url(#g-angel)"/><path d="M15 120 Q50 70 85 120 Z" fill="url(#g-angel)"/></symbol>
+
+  <!-- Локации -->
+  <symbol id="l-academy" viewBox="0 0 100 120"><path d="M20 110 L20 50 L50 20 L80 50 L80 110 Z" fill="none" stroke="url(#g-angel)" stroke-width="3"/><path d="M35 110 L35 70 L65 70 L65 110 Z" fill="url(#g-angel)" opacity="0.5"/><path d="M50 20 L50 5 M40 10 L60 10" stroke="url(#g-angel)" stroke-width="3"/><circle cx="50" cy="45" r="8" fill="url(#g-angel)"/></symbol>
+  <symbol id="l-citadel" viewBox="0 0 100 120"><path d="M25 110 L25 40 L40 40 L40 25 L50 15 L60 25 L60 40 L75 40 L75 110 Z" fill="none" stroke="url(#g-angel)" stroke-width="3"/><rect x="45" y="80" width="10" height="30" fill="url(#g-angel)" opacity="0.5"/><circle cx="50" cy="45" r="5" fill="url(#g-angel)"/></symbol>
+  <symbol id="l-hell" viewBox="0 0 100 120"><path d="M10 110 L25 70 L40 100 L50 50 L60 100 L75 70 L90 110 Z" fill="url(#g-demon)" opacity="0.6"/><circle cx="50" cy="40" r="20" fill="none" stroke="url(#g-demon)" stroke-width="3" stroke-dasharray="5 3"/><path d="M50 15 L50 5 M45 8 L55 8" stroke="url(#g-demon)" stroke-width="2"/></symbol>
+  <symbol id="l-earth" viewBox="0 0 100 120"><circle cx="50" cy="60" r="35" fill="none" stroke="url(#g-neutral)" stroke-width="3"/><path d="M25 50 Q50 40 55 70 Q60 90 75 85" fill="none" stroke="url(#g-neutral)" stroke-width="3"/><circle cx="50" cy="60" r="5" fill="url(#g-neutral)"/></symbol>
+  <symbol id="l-base" viewBox="0 0 100 120"><rect x="15" y="50" width="70" height="60" fill="none" stroke="url(#g-neutral)" stroke-width="3"/><rect x="30" y="70" width="20" height="40" fill="url(#g-neutral)" opacity="0.5"/><rect x="60" y="70" width="15" height="15" fill="url(#g-neutral)"/><path d="M10 50 L90 50 M50 15 L50 50" stroke="url(#g-neutral)" stroke-width="3"/><circle cx="50" cy="30" r="5" fill="url(#g-neutral)"/></symbol>
+  <symbol id="l-mother" viewBox="0 0 100 120"><circle cx="50" cy="55" r="30" fill="none" stroke="url(#g-angel)" stroke-width="3"/><path d="M50 25 V10 M40 15 L50 25 L60 15" fill="none" stroke="url(#g-angel)" stroke-width="3"/><path d="M30 85 Q50 110 70 85" fill="none" stroke="url(#g-angel)" stroke-width="3"/><circle cx="50" cy="55" r="10" fill="url(#g-angel)" opacity="0.5"/></symbol>
+  <symbol id="l-rift" viewBox="0 0 100 120"><path d="M10 110 L40 60 L30 40 L50 10 L70 40 L60 60 L90 110 Z" fill="none" stroke="url(#g-demon)" stroke-width="2" opacity="0.8"/><path d="M50 10 L50 110" stroke="url(#g-angel)" stroke-width="1" opacity="0.5"/></symbol>
+</svg>
+
+<header>
+  <div class="hero">
+    <h1><span class="l">Секрет</span> <span class="d">небес</span></h1>
+    <p class="lead">Фанатский справочник по вселенной «Секрета небес» из «Клуба Романтики»: ангелы, демоны, Земля после конца света и истории, которые связаны между собой.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Истории">
+    <button role="tab" id="t-all" aria-controls="all" aria-selected="true">Вселенная</button>
+    <button role="tab" id="t-world" aria-controls="world" aria-selected="false">Мир</button>
+    <button role="tab" id="t-locations" aria-controls="locations" aria-selected="false">Локации</button>
+    <button role="tab" id="t-plot" aria-controls="plot" aria-selected="false">Сюжет</button>
+    <button role="tab" id="t-hs" aria-controls="hs" aria-selected="false">Секрет небес</button>
+    <button role="tab" id="t-astrea" aria-controls="astrea" aria-selected="false">Астрея</button>
+    <button role="tab" id="t-hs2" aria-controls="hs2" aria-selected="false">Секрет небес 2</button>
+    <button role="tab" id="t-requiem" aria-controls="requiem" aria-selected="false">Реквием</button>
+    <button role="tab" id="t-hs3" aria-controls="hs3" aria-selected="false">Секрет небес 3</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="all" role="tabpanel" aria-labelledby="t-all" tabindex="0">
+    <h2>Вселенная</h2>
+    <p style="text-align: center; margin: 0 auto 20px;">Истории вышли не в том порядке, в каком происходят события. Ниже они расставлены по внутренней хронологии, как её описывают фанатские вики.</p>
+    <ol class="tl">
+      <li><b>Секрет небес</b><p>Героиня Вики, небеса, Академия ангелов и демонов, война с Мальбонте.</p></li>
+      <li><b>Разбитое сердце Астреи</b><p>Героиня Одри, Земля, агентство, которое расследует сверхъестественное.</p></li>
+      <li><b>Секрет небес 2</b><p>Вики через 10 лет после первой части, война со Всадниками Апокалипсиса.</p></li>
+      <li><b>Секрет небес: Реквием</b><p>Героиня Лэйн, Земля после конца света, выжившие и заражённые.</p></li>
+      <li><b>Секрет небес 3 (Eternity’s End)</b><p>Кроссовер, который продолжает все четыре истории.</p></li>
+    </ol>
+    <p class="note">Выберите вкладку с историей, чтобы увидеть её персонажей. Имена даны по русскоязычным гайдам, а там, где их не нашлось, по английским вики.</p>
+  </section>
+
+  <section id="world" role="tabpanel" aria-labelledby="t-world" tabindex="0" hidden>
+    <h2>Мир</h2>
+    <p class="meta">Общие понятия вселенной, которые повторяются во всех историях.</p>
+    <h3 class="sub">Небеса и Земля</h3>
+    <p><b>Небеса</b> — мир ангелов, демонов и архангелов, где находится Академия и Цитадель. <b>Земля</b> — мир людей, который в разных историях показан то как фон для агентства Астреи, то как зона после конца света в «Реквиеме».</p>
+    <h3 class="sub">Академия ангелов и демонов</h3>
+    <p>Учебное заведение на небесах, куда попадает героиня Вики. Здесь учатся и ангелы, и демоны, а экзаменационные задания могут связать ученика с демоном вроде Люцифера. Со второго сезона открывается скрытый путь Мальбонте.</p>
+    <h3 class="sub">Цитадель</h3>
+    <p>Оплот ангелов и место, куда героиня попадает в третьем сезоне первой части. На Цитадель нападает вернувшийся Мальбонте, и это становится одним из ключевых событий.</p>
+    <h3 class="sub">Всадники Апокалипсиса</h3>
+    <p>Чума, Война, Голод и Смерть — силы, которые нарушают покой героев во второй части. Появление Чумы перечёркивает размеренную жизнь Вики, а Война и Голод становятся новыми возможными возлюбленными.</p>
+    <h3 class="sub">Агентство Астреи</h3>
+    <p>Организация на Земле, которая расследует сверхъестественные дела. Здесь работают Одри, Давид и Малек (он же Аваддон). В третьей части агентство оказывается связано с религией Шефамалума.</p>
+    <h3 class="sub">Религия Шефамалума</h3>
+    <p>Учение, которое проповедуют и среди бессмертных, и среди людей. В «Секрете небес 3» вокруг него строится сюжет: Давид и Малек присоединяются к Шефамалуму, а Антари и Соннеильон выступают его приспешниками.</p>
+    <h3 class="sub">Заражённые и конец света</h3>
+    <p>В «Реквиеме» мир захватили демоническое отродье и заражённые. Остатки человечества пытаются выжить, не позволяя себе чувств, а отряд Лэйн идёт к разлому и вратам.</p>
+    <h3 class="sub">Выбор и его последствия</h3>
+    <p>Во всех историях выбор игрока влияет на исход: путь ангела, демона или Мальбонте в первой части; вера или скепсис и репутация в «Астрее»; милосердие или жестокость, меняющие Голос Бога, Шёпот Дьявола и Адаптацию в «Реквиеме».</p>
+    <p class="note">Раздел собран по русскоязычным гайдам и фанатским вики. Формулировки могут расходиться с официальным лором.</p>
+  </section>
+
+  <section id="locations" role="tabpanel" aria-labelledby="t-locations" tabindex="0" hidden>
+    <h2>Локации</h2>
+    <p class="meta">Ключевые места вселенной «Секрета небес»: от Небес до разрушенной Земли.</p>
+
+    <h3 class="sub">Небеса</h3>
+    <div class="grid">
+      <article class="c">
+        <svg viewBox="0 0 100 120"><use href="#l-academy" xlink:href="#l-academy"/></svg>
+        <div><h4>Академия ангелов и демонов</h4><p>Главное учебное заведение на Небесах. Здесь учатся как ангелы, так и демоны. Место, где Вики начинает свой путь после смерти. Внутри есть общежития, столовые, тренировочные залы и подземелья.</p></div>
+      </article>
+      <article class="c">
+        <svg viewBox="0 0 100 120"><use href="#l-citadel" xlink:href="#l-citadel"/></svg>
+        <div><h4>Цитадель</h4><p>Оплот ангелов и центр власти на Небесах. Сюда прибывают высокопоставленные архангелы и Серафимы. В третьем сезоне первой части подвергается нападению Мальбонте. Внутри находятся тронные залы и архивы.</p></div>
+      </article>
+      <article class="c">
+        <svg viewBox="0 0 100 120"><use href="#l-mother" xlink:href="#l-mother"/></svg>
+        <div><h4>Чертоги Матери Жизни</h4><p>Священное место, где обитает Мать Жизни (иногда отождествляемая с Шепфой). Источник жизненной силы для бессмертных. В «Секрете небес 2» Чума пытается прорваться сюда, чтобы разбудить Мать.</p></div>
+      </article>
+    </div>
+
+    <h3 class="sub">Ад</h3>
+    <div class="grid">
+      <article class="c demon-card">
+        <svg viewBox="0 0 100 120"><use href="#l-hell" xlink:href="#l-hell"/></svg>
+        <div><h4>Преисподняя (Владения Сатаны)</h4><p>Мрачный мир, которым правит Сатана. Здесь находятся трон Сатаны, тюрьмы для демонов и души грешников. Люцифер, как сын Сатаны, имеет здесь власть. Атмосфера жара, пепла и интриг.</p></div>
+      </article>
+    </div>
+
+    <h3 class="sub">Земля</h3>
+    <div class="grid">
+      <article class="c">
+        <svg viewBox="0 0 100 120"><use href="#l-earth" xlink:href="#l-earth"/></svg>
+        <div><h4>Земля (Современный мир)</h4><p>Мир людей, где разворачивается сюжет «Разбитого сердца Астреи». Здесь находятся агентство «Астрея», психиатрическая клиника Гудлам, клуб Шарлотты и подпольные рестораны. Место, где сверхъестественное скрывается за обыденностью.</p></div>
+      </article>
+      <article class="c">
+        <svg viewBox="0 0 100 120"><use href="#l-base" xlink:href="#l-base"/></svg>
+        <div><h4>База «Адам»</h4><p>Секретный военно-научный объект, где укрываются остатки человечества в «Реквиеме». Отсюда отряд Дмитрия и Лэйн отправляется к разлому. Здесь же находится Донован — руководитель базы.</p></div>
+      </article>
+      <article class="c">
+        <svg viewBox="0 0 100 120"><use href="#l-base" xlink:href="#l-base"/></svg>
+        <div><h4>Ротков</h4><p>Заброшенный город, ставший убежищем выживших. Владелец поместья — Борис Романов. Здесь Лэйн и её отряд сталкиваются с заражёнными, демонами и тайнами прошлого. Место кровавого дождя и старых пророчеств.</p></div>
+      </article>
+      <article class="c">
+        <svg viewBox="0 0 100 120"><use href="#l-earth" xlink:href="#l-earth"/></svg>
+        <div><h4>Поместье Романовых</h4><p>Роскошный особняк в Роткове, принадлежащий Борису. Хранит древние артефакты, книги и проклятия. Внутри происходят странные ритуалы, а в подземельях скрываются тайны.</p></div>
+      </article>
+    </div>
+
+    <h3 class="sub">Другие места</h3>
+    <div class="grid">
+      <article class="c">
+        <svg viewBox="0 0 100 120"><use href="#l-base" xlink:href="#l-base"/></svg>
+        <div><h4>База «Сибирь»</h4><p>Разрушенная научная база, где произошла катастрофа в «Реквиеме». Именно здесь Лэйн потеряла память. Место прорыва демонических сил и начала конца света.</p></div>
+      </article>
+      <article class="c demon-card">
+        <svg viewBox="0 0 100 120"><use href="#l-rift" xlink:href="#l-rift"/></svg>
+        <div><h4>Разлом / Врата</h4><p>Точка, где Земля пересекается с Небесами и Адом. Отряд Лэйн пытается добраться до врат в финале. Здесь происходит финальная битва с Баалом. В «Секрете небес 3» через этот разлом прорываются силы Шефамалума.</p></div>
+      </article>
+    </div>
+    <p class="note">Изображения в этом разделе — авторские векторные иллюстрации (SVG), созданные специально для этого сайта в стилистике минимализма.</p>
+  </section>
+
+  <section id="plot" role="tabpanel" aria-labelledby="t-plot" tabindex="0" hidden>
+    <h2>Сюжет</h2>
+    <p class="meta">Краткое описание ключевых событий по главам (сезонам). Осторожно, возможны спойлеры!</p>
+
+    <h3 class="sub">Секрет небес</h3>
+    <p><b>Сезон 1:</b> Вики погибает и попадает в Академию ангелов и демонов. Она знакомится с Люцифером, Дино и Мими, пытается выяснить причину своей смерти и выбирает сторону — ангела или демона. В финале выясняется, что за убийством стоит кто-то из ближайшего окружения, а Мальбонте начинает действовать.</p>
+    <p><b>Сезон 2:</b> Вики возвращается в Академию. Появляется возможность встать на скрытый путь Мальбонте. Раскрываются подробности о прошлом Ребекки Уокер и Сатаны. Бонт (светлая часть Мальбонте) просит о помощи, а в финале героиня делает выбор, который определит исход войны.</p>
+    <p><b>Сезон 3:</b> Война с Мальбонте достигает пика. Вики отправляется в Цитадель, где сталкивается с архангелами и раскрывает правду о Шепфе. Финал зависит от выбранного пути: ангел, демон или равновесие.</p>
+
+    <h3 class="sub">Разбитое сердце Астреи</h3>
+    <p><b>Сезон 1:</b> Одри теряет лицензию психолога и устраивается в агентство «Астрея», которое расследует сверхъестественные дела. Она сталкивается с необъяснимыми явлениями, но пытается найти рациональное объяснение. Знакомится с Микаэлем, Давидом, Кассиэлем и Рафаилом. В финале выясняется, что культ из её детства связан с происходящим.</p>
+    <p><b>Сезон 2:</b> Агентство продолжает расследования, а Одри всё глубже погружается в мир сверхъестественного. Появляется Малек, который знает о её прошлом больше, чем говорит. Раскрывается связь с вселенной «Секрета небес».</p>
+    <p><b>Сезон 3:</b> Одри и агентство оказываются втянуты в конфликт, связанный с религией Шефамалума. Героине предстоит сделать выбор между верой и скепсисом, а также определить, на чьей стороне она будет сражаться.</p>
+
+    <h3 class="sub">Секрет небес 2</h3>
+    <p><b>Сезон 1:</b> Прошло 10 лет. Вики — советник в Академии. Появляется Чума, первый Всадник Апокалипсиса, которая пробуждает мёртвых и сеет хаос. Вики присоединяется к Ордену Сопротивления. В финале сталкивается с Войной и Голодом.</p>
+    <p><b>Сезон 2:</b> Борьба с Всадниками продолжается. Появляется Астарот, метис, который становится возможным союзником или возлюбленным. Раскрываются планы Чумы по пробуждению Матери Жизни. Финал сезона определяет, кто из Всадников останется жив.</p>
+    <p><b>Сезон 3:</b> Финальная битва с силами Апокалипсиса. Вики и её союзники пытаются предотвратить конец света. Исход зависит от силы героини и сделанных выборов.</p>
+
+    <h3 class="sub">Секрет небес: Реквием</h3>
+    <p><b>Сезон 1:</b> Лэйн просыпается после катастрофы на базе «Сибирь» и не помнит, что произошло. Её находит отряд Дмитрия. Вместе они отправляются в Ротков, где сталкиваются с заражёнными и демонами. Лэйн пытается восстановить память и найти Книгу Апокалипсиса.</p>
+    <p><b>Сезон 2:</b> Отряд продолжает путь к разлому. Раскрываются тайны прошлого Каина и Авеля, а также связь Лэйн с Баалом. Героиня делает выбор между милосердием и жестокостью, что влияет на её способности.</p>
+    <p><b>Сезон 3:</b> Лэйн и отряд достигают врат. Происходит финальная битва с Баалом. Лэйн использует силу Шепфы, чтобы стереть память людей о бессмертных. В зависимости от выборов она может погибнуть или выжить.</p>
+
+    <h3 class="sub">Секрет небес 3 (Eternity’s End)</h3>
+    <p><b>Сезон 1:</b> Повествование ведётся от трёх героинь. Вики состоит в Ордене Сопротивления, Одри работает с последователями Шефамалума, а Лэйн пытается выжить на умирающей Земле. Их истории постепенно пересекаются. Шефамалум становится центральной угрозой.</p>
+    <p><b>Сезон 2:</b> Героини объединяют усилия, чтобы противостоять Шефамалуму. Раскрываются его истинные мотивы и связь с древними силами. Каждая героиня сталкивается с личными потерями и делает выбор, который влияет на общий исход.</p>
+    <p><b>Сезон 3:</b> Финальная битва с Шефамалумом. Три линии сливаются в одну. Исход зависит от того, насколько каждая из героинь развила свои статы (Милосердие, Жестокость, Адаптация) и какие отношения построила. Финал определяет будущее Небес и Земли.</p>
+
+    <p class="note">Описания составлены на основе прохождений и гайдов. Некоторые детали могут различаться в зависимости от выборов игрока.</p>
+  </section>
+
+  <section id="hs" role="tabpanel" aria-labelledby="t-hs" tabindex="0" hidden>
+    <h2>Секрет небес <span class="count" data-count-for="hs"></span></h2>
+    <p class="meta">Героиня Вики · 3 сезона, 2020–2021 · автор Алиса</p>
+    <p style="text-align: center; margin: 0 auto 20px;">Героиня погибает и оказывается в Академии ангелов и демонов. Весёлая учёба быстро оборачивается опасностью, и приходится выбирать сторону. Игрок идёт путём ангела или демона, а со второго сезона может открыть скрытый путь Мальбонте. Выбор влияет и на славу героини.</p>
+    <h3 class="sub">Персонажи</h3>
+    <input class="search" type="search" placeholder="Поиск по персонажам…" aria-label="Поиск по персонажам" data-search-for="hs">
+    <div class="grid" data-grid="hs"></div>
+    <p class="empty" data-empty-for="hs" hidden style="text-align: center;">Никого не нашлось.</p>
+  </section>
+
+  <section id="astrea" role="tabpanel" aria-labelledby="t-astrea" tabindex="0" hidden>
+    <h2>Разбитое сердце Астреи <span class="count" data-count-for="astrea"></span></h2>
+    <p class="meta">Героиня Одри · 3 сезона, 2024–2025 · автор Елена Х.</p>
+    <p style="text-align: center; margin: 0 auto 20px;">История на Земле: агентство Астреи расследует сверхъестественные дела. Поначалу она казалась самостоятельной, а во втором сезоне выяснилось, что она происходит во вселенной «Секрета небес». Одри может завязать роман и с ангелом, и с демоном. На финал влияют вера или скепсис героини и её репутация.</p>
+    <h3 class="sub">Персонажи</h3>
+    <input class="search" type="search" placeholder="Поиск по персонажам…" aria-label="Поиск по персонажам" data-search-for="astrea">
+    <div class="grid" data-grid="astrea"></div>
+    <p class="empty" data-empty-for="astrea" hidden style="text-align: center;">Никого не нашлось.</p>
+  </section>
+
+  <section id="hs2" role="tabpanel" aria-labelledby="t-hs2" tabindex="0" hidden>
+    <h2>Секрет небес 2 <span class="count" data-count-for="hs2"></span></h2>
+    <p class="meta">Героиня Вики · действие через 10 лет после первой части · автор Алиса</p>
+    <p style="text-align: center; margin: 0 auto 20px;">Прямое продолжение о трудной судьбе ангелов и демонов. Покой героини нарушает появление Всадника Апокалипсиса, Чумы, и всё, чего она добилась, оказывается под угрозой. Если первую часть вы прошли дорогой высокой славы, это скажется на силе героини, а прежние романтические отношения здесь обнуляются.</p>
+    <h3 class="sub">Персонажи</h3>
+    <input class="search" type="search" placeholder="Поиск по персонажам…" aria-label="Поиск по персонажам" data-search-for="hs2">
+    <div class="grid" data-grid="hs2"></div>
+    <p class="empty" data-empty-for="hs2" hidden style="text-align: center;">Никого не нашлось.</p>
+  </section>
+
+  <section id="requiem" role="tabpanel" aria-labelledby="t-requiem" tabindex="0" hidden>
+    <h2>Секрет небес: Реквием <span class="count" data-count-for="requiem"></span></h2>
+    <p class="meta">Героиня Лэйн · 3 сезона, 2024–2025 · автор Александра К.</p>
+    <p style="text-align: center; margin: 0 auto 20px;">Ответвление на Земле, показанное глазами людей. Мир захватили демоническое отродье и заражённые, а остатки человечества пытаются выжить, не позволяя себе чувств. Лэйн и отряд идут к разлому и вратам. Выбор милосердия или жестокости открывает секретные пути, а милосердие возвращает героине часть памяти. Решения меняют Голос Бога, Шёпот Дьявола и Адаптацию.</p>
+    <h3 class="sub">Персонажи</h3>
+    <input class="search" type="search" placeholder="Поиск по персонажам…" aria-label="Поиск по персонажам" data-search-for="requiem">
+    <div class="grid" data-grid="requiem"></div>
+    <p class="empty" data-empty-for="requiem" hidden style="text-align: center;">Никого не нашлось.</p>
+  </section>
+
+  <section id="hs3" role="tabpanel" aria-labelledby="t-hs3" tabindex="0" hidden>
+    <h2>Секрет небес 3 (Eternity’s End) <span class="count" data-count-for="hs3"></span></h2>
+    <p class="meta">51-я история «Клуба Романтики» · кроссовер · авторы Алиса, Елена Х. и другие</p>
+    <p style="text-align: center; margin: 0 auto 20px;">Продолжение всех четырёх историй. Здесь героев вселенной связывает религия Шефамалума: её проповедуют и среди бессмертных, и среди людей. Повествование ведётся от трёх героинь — Вики, Одри и Лэйн. Давид из Астреи присоединяется к Шефамалуму, но возможность романа с ним зависит от того, как вы прошли его историю.</p>
+    <h3 class="sub">Персонажи</h3>
+    <input class="search" type="search" placeholder="Поиск по персонажам…" aria-label="Поиск по персонажам" data-search-for="hs3">
+    <div class="grid" data-grid="hs3"></div>
+    <p class="empty" data-empty-for="hs3" hidden style="text-align: center;">Никого не нашлось.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  Неофициальный фанатский проект. Все права на истории принадлежат их авторам и Your Story Interactive.
+</footer>
+
+<button id="toTop" type="button" aria-label="Наверх">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  var CHARACTERS = {
+    hs: [
+      { name:"Вики", rom:false, icon:"p-default", img:"images/viki_hs.jpg", desc:"Главная героиня. Погибла в автокатастрофе и попала в Академию ангелов и демонов. Начинает путь как «Непризнанная», но позже обретает огромную силу." },
+      { name:"Мальбонте", rom:true, icon:"p-hybrid", desc:"Первый в истории метис — сын ангела и демона. Шепфа разделил его на светлую (Бонт) и тёмную (Мал) части. После воссоединения объявил войну небесам." },
+      { name:"Люцифер", rom:true, icon:"p-demon", desc:"Сын Сатаны, правителя Ада. С рождения обладает огромной силой, но не кичится ею. Помогает Вики в расследовании её убийства." },
+      { name:"Дино", rom:true, icon:"p-angel", desc:"Сын ангела Фенцио и один из сильнейших учеников школы. Доброжелателен к Вики с самого начала, соперничает с Люцифером." },
+      { name:"Мими", rom:true, icon:"p-demon", desc:"Демоница, дочь демона Мамона и Элизы. Соседка Вики по комнате и её лучшая подруга. В детстве общалась с Люцифером." },
+      { name:"Энди", rom:true, icon:"p-angel", desc:"Ученик школы ангелов и демонов. Сладкий и нежный парень, но с застенчивой и ревнивой стороной. При жизни увлекался парашютным спортом, что стало причиной его гибели. Один из возможных романтических интересов." },
+      { name:"Лой (Фыр)", rom:true, icon:"p-hood", desc:"Оборотень, человек, проклятый стать драконом (Фыр). Долго провёл в «клетке» в теле дракона. Один из возможных романтических интересов." },
+      { name:"Бонт", rom:true, icon:"p-angel", desc:"Мальчик из башни, рождённый ангел. Светлая, добрая ипостась Мальбонте. Просит Вики помочь ему сбежать. Наивный, с детским любопытством." },
+      { name:"Йор", rom:false, icon:"p-angel", desc:"Архангел, с которым героиня знакомится в Цитадели." },
+      { name:"Лаура (Лора)", rom:false, icon:"p-default", desc:"Непризнанная, учится в школе. Влюблена в Энди и недолюбливает Вики. Её убийство — одна из загадок первого сезона." },
+      { name:"Серафим Кроули", rom:false, icon:"p-wings", desc:"Серафим, директор школы ангелов и демонов." },
+      { name:"Ребекка Уокер", rom:false, icon:"p-wings", desc:"Мать Вики, Серафим. Первая Непризнанная, ставшая Серафимом. Бывшая возлюбленная Сатаны, бросившая его ради титула." },
+      { name:"Сатана", rom:false, icon:"p-demon", desc:"Правитель Ада и отец Люцифера. Настроен против Вики из-за её матери." },
+      { name:"Геральт", rom:false, icon:"p-demon", desc:"Демон, преподаёт в школе ангелов и демонов. Первый персонаж, которого встречает героиня." },
+      { name:"Мисселина", rom:false, icon:"p-hood", desc:"Преподавательница в Академии. Знает секреты, связанные с матерью Вики." },
+      { name:"Ангел Фенцио", rom:false, icon:"p-angel", desc:"Преподаватель Академии и бывший Престол. Крайне строг, особенно к своему сыну Дино. Ключевой игрок в планах Мальбонте." },
+      { name:"Адмирон Винчесто", rom:false, icon:"p-demon", desc:"Правая рука Сатаны. Был влюблён в Ребекку Уокер во время обучения." },
+      { name:"Шепфа", rom:false, icon:"p-wings", desc:"Создатель мира, разделивший Мальбонте надвое." },
+      { name:"Мамон", rom:false, icon:"p-demon", desc:"Могущественный демон, приближённый Сатаны. Отец Мими." },
+      { name:"Элиза", rom:false, icon:"p-demon", desc:"Мать Мими, демоница." },
+      { name:"Ади", rom:false, icon:"p-demon", desc:"Демон, друг Мими и Энди. Флиртующий, беззаботный и саркастичный. Парень Сэми." },
+      { name:"Сэми", rom:false, icon:"p-angel", desc:"Ангел, парень Ади. Добрый друг Мими и Вики." },
+      { name:"Ости", rom:false, icon:"p-demon", desc:"Демонесса с длинными чёрными волосами. Высокомерна, презирает Непризнанных. Влюблена в Люцифера." },
+      { name:"Лилу", rom:false, icon:"p-angel", desc:"Ангел, подруга Дино. Питает к нему слабость, но он не отвечает взаимностью." },
+      { name:"Астр", rom:false, icon:"p-angel", desc:"Ангел, был противником Вики на крылоборстве." },
+      { name:"Зигза", rom:false, icon:"p-demon", desc:"Заключённый из темницы Сатаны. Верит, что Мальбонте однажды его освободит." },
+      { name:"Мал", rom:false, icon:"p-hybrid", desc:"Тёмная сторона Мальбонте, отделённая Шепфой. Не имеет физической формы и является только тем, кто ищет мести." },
+      { name:"Отец Вики (Мистер Уокер)", rom:false, icon:"p-default", desc:"Тяжело переживает смерть дочери, не подозревая, что она стала бессмертной." },
+      { name:"Белиал", rom:false, icon:"p-demon", desc:"Демон, упоминается в списке персонажей вселенной." },
+      { name:"Донни", rom:false, icon:"p-default", desc:"Персонаж из окружения героев." },
+      { name:"Ева", rom:false, icon:"p-default", desc:"Персонаж вселенной «Секрета небес»." },
+      { name:"Кристофер", rom:false, icon:"p-angel", desc:"Брат-близнец Астарота." },
+      { name:"Рондент", rom:false, icon:"p-demon", desc:"Демон, упоминается среди окружения Сатаны и Эрагона." },
+      { name:"Улисса", rom:false, icon:"p-default", desc:"Персонаж вселенной «Секрета небес»." },
+      { name:"Моника", rom:false, icon:"p-default", desc:"Персонаж, упоминаемый вместе с Лорой, Лилу и Ости." },
+      { name:"Саферий", rom:false, icon:"p-angel", desc:"Ангел, упоминается в числе наставников и окружения." },
+      { name:"Азазель", rom:false, icon:"p-demon", desc:"Демон, упоминается в списке персонажей." },
+      { name:"Торендо", rom:false, icon:"p-wings", desc:"Советник Цитадели. За маской верного ангела скрывается манипулятор, верный Шепфамалуму." },
+      { name:"Мархосиас", rom:false, icon:"p-demon", desc:"Безумный и голодный демон Гоэтии." }
+    ],
+    astrea: [
+      { name:"Одри", rom:false, icon:"p-default", img:"images/odri_ast.jpg", desc:"Главная героиня, психолог, потерявшая лицензию. Работает в агентстве Астреи." },
+      { name:"Микаэль", rom:true, icon:"p-angel", desc:"Таинственный директор агентства Астреи, босс Одри. Благородный защитник и идеалист." },
+      { name:"Давид", rom:true, icon:"p-demon", desc:"Очаровательный и хитрый юрист агентства. Проницательный аналитик и реалист." },
+      { name:"Рафаэль", rom:true, icon:"p-hood", desc:"Тихий и немного печальный эксперт по артефактам агентства, а также талантливый музыкант." },
+      { name:"Кассиэль", rom:true, icon:"p-demon", desc:"Немногословный и ворчливый, обеспечивает безопасность агентства. Загадочный исследователь и мистик." },
+      { name:"Фелония", rom:true, icon:"p-demon", desc:"Женщина-полицейский, работающая с агентством. Независимая бунтарка и авантюристка." },
+      { name:"Малек", rom:true, icon:"p-hybrid", desc:"Профессор психологии в альма-матер Одри. Холодный прагматик и стратег. Он же Аваддон, потомок Шефамалума и Астреи." },
+      { name:"Астрея", rom:false, icon:"p-wings", desc:"Первый ангел, существо чистого света, призванное направлять человечество." },
+      { name:"Шефамалум", rom:false, icon:"p-wings", desc:"Родитель Малека, чья религия станет важной в третьей части." },
+      { name:"Антари", rom:false, icon:"p-demon", desc:"Демон и сторонник Азраила, приспешник Шефамалума." },
+      { name:"Артур Кладис", rom:false, icon:"p-default", desc:"Пациент Одри в психиатрической клинике Гудлам. После проявления острого психоза напал на неё и выбросился из окна." },
+      { name:"Филипп Мур", rom:false, icon:"p-hood", desc:"Странная фигура, которую Одри встречает в клубе Шарлотты. Позже арестован за убийство в том же стиле." },
+      { name:"Итан", rom:false, icon:"p-default", desc:"Брат Оскара. Изначально считался свидетелем убийства Лили, но при допросе пытался убить Одри. Оказалось, что он убил Лили и других." },
+      { name:"Адам Вилено", rom:false, icon:"p-default", desc:"Владелец подпольного ресторана, где часто подавали запрещённые блюда. Его сын был убит Культом Зверя." },
+      { name:"Франц", rom:false, icon:"p-hood", desc:"Пастор маленькой деревни, где жила Рут, а позже Мур. Служит Зверю и надеется заслужить его расположение." },
+      { name:"Сомнус", rom:false, icon:"p-angel", desc:"Бессмертный с силой создавать энергетические купола, влиять на сны и контролировать их." },
+      { name:"Авила", rom:false, icon:"p-angel", desc:"Покойная старшая сестра Кассиэля." },
+      { name:"Наум", rom:false, icon:"p-angel", desc:"Младший брат Микаэля." },
+      { name:"Сиире", rom:false, icon:"p-demon", desc:"Демон, исполняющий желания — за определённую цену." },
+      { name:"Рут", rom:false, icon:"p-default", desc:"Лучшая подруга Одри. Вместе они были частью одного религиозного культа в детстве. Позже у неё были отношения с Малеком." },
+      { name:"Шарлотта", rom:false, icon:"p-default", desc:"Владелица клуба, где Одри встречает Филиппа Мура." },
+      { name:"Оскар", rom:false, icon:"p-default", desc:"Боксёр, ставший целью Культа Зверя. Грех его отца в глазах культа — Гнев." }
+    ],
+    hs2: [
+      { name:"Вики", rom:false, icon:"p-default", img:"images/viki_hs2.jpg", desc:"Главная героиня, снова на небесах. Советник в школе ангелов и демонов." },
+      { name:"Люцифер", rom:true, icon:"p-demon", desc:"Сын Сатаны. Прямолинейный, вспыльчивый. Любит побеждать и клубнику. Его линия тянется из первой части." },
+      { name:"Дино", rom:true, icon:"p-angel", desc:"Ангел. Благородный и рассудительный. Возвращается из первой части, стремится защитить героиню." },
+      { name:"Мальбонте", rom:true, icon:"p-hybrid", desc:"Сложный персонаж со своей драмой и видением мира. Остаётся одним из возможных возлюбленных." },
+      { name:"Мими", rom:true, icon:"p-demon", desc:"Демоница, лучшая подруга Вики. Из легкомысленной и капризной выросла в сильную и преданную девушку." },
+      { name:"Астарот", rom:true, icon:"p-hybrid", desc:"Метис, полуангел-полудемон. Освобождён из катакомб после войны. Новый возможный возлюбленный." },
+      { name:"Война", rom:true, icon:"p-hood", desc:"Всадник Апокалипсиса. Наслаждается битвой, воин в полном смысле слова. Новый возможный возлюбленный." },
+      { name:"Голод", rom:true, icon:"p-hood", desc:"Всадник Апокалипсиса. Одинокий и изолированный, его силы не позволяют ему сближаться с другими. Новый возможный возлюбленный." },
+      { name:"Чума", rom:false, icon:"p-hood", desc:"Первая всадница Апокалипсиса. Её появление перечёркивает размеренную жизнь героини. Воскрешает Фенцио и Сэми." },
+      { name:"Смерть", rom:false, icon:"p-hood", desc:"Всадник Апокалипсиса и старший сын Матери Жизни. Угрожает небесам и Земле." },
+      { name:"Архангел Рагуил", rom:false, icon:"p-angel", desc:"Ангел и один из членов Совета Цитадели в начале истории." },
+      { name:"Советник Теобальд", rom:false, icon:"p-wings", desc:"Очень древний и могущественный бессмертный из влиятельной семьи. Его уважала Ребекка." },
+      { name:"Крон", rom:false, icon:"p-angel", desc:"Амбициозный бессмертный, обиженный на то, что потерял своё положение из-за Эрагона столетия назад." },
+      { name:"Фенцио", rom:false, icon:"p-angel", desc:"Отец Дино, бывший Престол и преподаватель Академии. Воскрешён Чумой и стал её помощником и новым главным инструктором." },
+      { name:"Сэми", rom:false, icon:"p-angel", desc:"Ангел, добрый друг Вики, убитый Фенцио в первой части. Воскрешён Чумой." },
+      { name:"Ади", rom:false, icon:"p-demon", desc:"Демон, друг Мими и Энди. Во второй части — просто друг." },
+      { name:"Ости", rom:false, icon:"p-demon", desc:"Демонесса, вернувшаяся в Ад после войны. Всё ещё влюблена в Люцифера." },
+      { name:"Лилу", rom:false, icon:"p-angel", desc:"Ангел, которая всегда питала слабость к Дино, но он не отвечал взаимностью." },
+      { name:"Эрагон", rom:false, icon:"p-wings", desc:"Бессмертный, который когда-то лишил Крона его положения." }
+    ],
+    requiem: [
+      { name:"Лэйн", rom:false, icon:"p-default", img:"images/lain_req.jpg", desc:"Главная героиня. Криптограф, специализируется на расшифровке древних текстов. Потеряла память после катастрофы на базе «Сибирь»." },
+      { name:"Каин", rom:true, icon:"p-angel", desc:"Ангел, который спасает героиню в начале истории. Помогает отряду Дмитрия, имеет скрытые мотивы. Брат Авеля." },
+      { name:"Дмитрий", rom:true, icon:"p-default", desc:"Генерал военно-научной базы «Адам». Руководит элитным отрядом, отправленным к разлому. Строгий, дисциплинированный. Брат Анны." },
+      { name:"Грег", rom:true, icon:"p-default", desc:"Участник отряда Дмитрия, географ. Дружелюбный, оптимистичный, быстро завоёвывает доверие." },
+      { name:"Анна", rom:true, icon:"p-default", desc:"Микробиолог-инфектолог, сестра Дмитрия. Потеряла отца во время катастрофы на базе «Сибирь»." },
+      { name:"Ян", rom:true, icon:"p-hood", desc:"Охотник на демонов, крайне загадочный. Не раскрывает подробностей о своей личности." },
+      { name:"Борис Романов", rom:true, icon:"p-hood", desc:"Наследник основателя Роткова, владелец поместья. Аристократичный, загадочный, скрывает тёмное прошлое." },
+      { name:"Авель", rom:false, icon:"p-angel", desc:"Ангел, брат Каина. Сдержанный, спокойный, поначалу кажется высокомерным. Их отношения сложные из-за прошлого." },
+      { name:"Кира", rom:false, icon:"p-default", desc:"Снайпер отряда Дмитрия. Импульсивная, ревнивая, эмоционально нестабильная. Испытывает чувства к Дмитрию." },
+      { name:"Ник", rom:false, icon:"p-default", desc:"Участник отряда Дмитрия, близкий друг Грега." },
+      { name:"Пилеон", rom:false, icon:"p-demon", desc:"Демон, недавно присоединившийся к отряду Дмитрия. Работает в паре с Анхеей." },
+      { name:"Анхея", rom:false, icon:"p-angel", desc:"Ангел, недавно присоединившаяся к отряду Дмитрия. Работает в паре с Пилеоном." },
+      { name:"Баал", rom:false, icon:"p-demon", desc:"Демон, чьё пришествие описывалось в дневнике купца Романова." },
+      { name:"Амир", rom:false, icon:"p-default", desc:"Член отряда Дмитрия, военный. Был убит Борисом в поместье." },
+      { name:"Ноа", rom:false, icon:"p-default", desc:"Член отряда Дмитрия." },
+      { name:"Лестер", rom:false, icon:"p-default", desc:"Член отряда Дмитрия." },
+      { name:"Алгай", rom:false, icon:"p-hood", desc:"Шаманка, которая предсказала кровавый дождь в Роткове." },
+      { name:"Юлианна", rom:false, icon:"p-default", desc:"Работница столовой, сестра одного из заражённых." },
+      { name:"Авраам", rom:false, icon:"p-default", desc:"Послушник, участвовал в загадочной оргии в лесу." },
+      { name:"Иосиф", rom:false, icon:"p-default", desc:"Послушник, участвовал в загадочной оргии в лесу, был публично наказан." },
+      { name:"Джозеф Р.", rom:false, icon:"p-default", desc:"Военный, отправленный в Ротков для поиска упоминаний о Книге Апокалипсиса (только упоминание)." },
+      { name:"Борат", rom:false, icon:"p-default", desc:"Военный с базы «Адам», который отправился встречать отряд Дмитрия. Был убит." },
+      { name:"Кент", rom:false, icon:"p-default", desc:"Военный с базы «Адам», который отправился встречать отряд Дмитрия. Был убит." },
+      { name:"Люк", rom:false, icon:"p-default", desc:"Военный с базы «Адам», который отправился встречать отряд Дмитрия. Был убит." },
+      { name:"Эмма Л.", rom:false, icon:"p-default", desc:"Сестра Грега, работала на базе «Сибирь» (только упоминание)." },
+      { name:"Купец Романов", rom:false, icon:"p-hood", desc:"Основатель Роткова, оккультист, один из владельцев Книги Апокалипсиса (только упоминание)." }
+    ],
+    hs3: [
+      { name:"Вики Уокер", rom:false, icon:"p-default", img:"images/viki_hs3.jpg", desc:"Главная героиня линии «Секрет небес». Многоопытный бессмертный лидер, прошедший через войны с Шепфа, Мальбонте и Всадниками. Состоит в Ордене Сопротивления." },
+      { name:"Лэйн", rom:false, icon:"p-default", img:"images/lain_hs3.jpg", desc:"Главная героиня линии «Реквием». Специалист по выживанию в пост-апокалиптической Земле и знаток древних знаков. Пытается пробиться на Небеса." },
+      { name:"Одри", rom:false, icon:"p-default", img:"images/odri_hs3.jpg", desc:"Главная героиня линии «Астрея». Приносит в команду знания человеческой психологии. Среди последователей Шефамалума, переманивает бессмертных на его сторону." },
+      { name:"Люцифер", rom:true, icon:"p-demon", desc:"Демон, сын Сатаны. Одна из возможных романтических линий Вики, продолжающаяся из предыдущих частей." },
+      { name:"Дино", rom:true, icon:"p-angel", desc:"Ангел, сын Фенцио. Одна из возможных романтических линий Вики." },
+      { name:"Мими", rom:true, icon:"p-demon", desc:"Демонесса, дочь Мамона. Одна из возможных романтических линий Вики." },
+      { name:"Астарот", rom:true, icon:"p-hybrid", desc:"Полукровка, брат-близнец Кристофера. Одна из возможных романтических линий Вики." },
+      { name:"Война", rom:true, icon:"p-hood", desc:"Всадник Апокалипсиса. Одна из возможных романтических линий Вики." },
+      { name:"Голод", rom:true, icon:"p-hood", desc:"Всадник Апокалипсиса. Одна из возможных романтических линий Вики." },
+      { name:"Мальбонте", rom:true, icon:"p-hybrid", desc:"Гибрид ангела и демона. Одна из возможных романтических линий Вики." },
+      { name:"Микаэль", rom:true, icon:"p-angel", desc:"Архангел, бывший глава агентства «Астрея». Одна из возможных романтических линий Одри." },
+      { name:"Давид", rom:true, icon:"p-demon", desc:"Демон, сын Азраэля, юрист. Одна из возможных романтических линий Одри. Бывший юрист агентства Астреи, теперь слуга Шефамалума." },
+      { name:"Кассиэль", rom:true, icon:"p-demon", desc:"Демон, «мускулы» агентства. Одна из возможных романтических линий Одри." },
+      { name:"Рафаэль", rom:true, icon:"p-hood", desc:"Тихий эксперт по артефактам. Одна из возможных романтических линий Одри." },
+      { name:"Фелония", rom:true, icon:"p-demon", desc:"Демонесса, бывший полицейский информатор. Одна из возможных романтических линий Одри." },
+      { name:"Малек", rom:true, icon:"p-hybrid", desc:"Бывший враг Астреи, теперь работает бок о бок с ними и распространяет веру Шефамалума. Одна из возможных романтических линий Одри." },
+      { name:"Дмитрий", rom:true, icon:"p-default", desc:"Генерал отряда научной базы «Адам», брат Анны. Одна из возможных романтических линий Лэйн." },
+      { name:"Каин", rom:true, icon:"p-angel", desc:"Ангел, брат Авеля. Одна из возможных романтических линий Лэйн." },
+      { name:"Грег", rom:true, icon:"p-default", desc:"Член отряда «Адам». Одна из возможных романтических линий Лэйн." },
+      { name:"Анна", rom:true, icon:"p-default", desc:"Член отряда «Адам», сестра Дмитрия. Одна из возможных романтических линий Лэйн." },
+      { name:"Ян", rom:true, icon:"p-hood", desc:"Загадочный член отряда «Адам». Одна из возможных романтических линий Лэйн." },
+      { name:"Борис Романов", rom:true, icon:"p-hood", desc:"Молодой аристократ. Появление зависит от выборов. Возможная романтическая линия Лэйн." },
+      { name:"Шефамалум", rom:false, icon:"p-wings", desc:"Центр новой религии, вокруг которой строится сюжет." },
+      { name:"Антари", rom:false, icon:"p-demon", desc:"Союзник Азраила и приспешник Шефамалума." },
+      { name:"Соннеильон", rom:false, icon:"p-demon", desc:"Приспешник Шефамалума и союзник героини." },
+      { name:"Ребекка Уокер", rom:false, icon:"p-wings", desc:"Мать Вики, Серафим." },
+      { name:"Фенцио", rom:false, icon:"p-angel", desc:"Отец Дино, бывший Престол." },
+      { name:"Эрагон", rom:false, icon:"p-wings", desc:"Древний бессмертный." },
+      { name:"Тарнаэль", rom:false, icon:"p-angel", desc:"Первородный ангел." },
+      { name:"Ади", rom:false, icon:"p-demon", desc:"Друг Вики. Статус зависит от выборов." },
+      { name:"Сэми", rom:false, icon:"p-angel", desc:"Друг Вики. Статус зависит от выборов." },
+      { name:"Пилеон", rom:false, icon:"p-demon", desc:"Бессмертный, член отряда «Адам»." },
+      { name:"Анхея", rom:false, icon:"p-angel", desc:"Бессмертная, член отряда «Адам»." },
+      { name:"Авель", rom:false, icon:"p-angel", desc:"Брат Каина, бессмертный." },
+      { name:"Донован", rom:false, icon:"p-default", desc:"Тётя Анны и Дмитрия, руководитель базы «Адам»." },
+      { name:"Ноа", rom:false, icon:"p-default", desc:"Член отряда «Адам». Статус зависит от выборов в СНР." },
+      { name:"Лестер", rom:false, icon:"p-default", desc:"Член отряда «Адам». Статус зависит от выборов в СНР." },
+      { name:"Пол", rom:false, icon:"p-default", desc:"Командир, подчинённый Донован." },
+      { name:"Соня", rom:false, icon:"p-default", desc:"Солдат, подчинённая Донован." },
+      { name:"Ван", rom:false, icon:"p-default", desc:"Солдат, подчинённый Донован." },
+      { name:"Сомнус", rom:false, icon:"p-angel", desc:"Ангел, вышестоящий над агентством «Астрея»." },
+      { name:"Лукина", rom:false, icon:"p-angel", desc:"Перворожденная." },
+      { name:"Хиония", rom:false, icon:"p-angel", desc:"Перворожденная." },
+      { name:"Наум", rom:false, icon:"p-angel", desc:"Ангел, брат Микаэля." },
+      { name:"Лигейя", rom:false, icon:"p-demon", desc:"Мать Кассиэля." },
+      { name:"Кефас", rom:false, icon:"p-demon", desc:"Отец Кассиэля." },
+      { name:"Кристофер", rom:false, icon:"p-angel", desc:"Брат-близнец Астарота." },
+      { name:"Торендо", rom:false, icon:"p-wings", desc:"Советник Цитадели, тайный манипулятор и сторонник Шепфамалума." }
+    ]
+  };
+
+  var IDS = ["all","world","locations","plot","hs","astrea","hs2","requiem","hs3"];
+  var DARK_TABS = ["requiem", "hs3"];
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  function cardHTML(ch){
+    var badge = ch.rom ? '<span class="badge rom">романтика</span>' : '';
+    var iconId = ch.icon || "p-default";
+    var isDemon = iconId.includes('demon') || iconId.includes('hybrid');
+    var cardClass = isDemon ? 'c demon-card' : 'c';
+    
+    // Если у персонажа есть картинка (img), показываем её, иначе — силуэт
+    var media = ch.img 
+      ? '<img src="' + ch.img + '" alt="' + esc(ch.name) + '" loading="lazy">' 
+      : '<svg viewBox="0 0 100 120" role="img" aria-label="Портрет"><use href="#' + iconId + '" xlink:href="#' + iconId + '"/></svg>';
+
+    return '<article class="' + cardClass + '">' +
+      media +
+      '<div><h4>' + esc(ch.name) + badge + '</h4>' +
+      '<p>' + esc(ch.desc) + '</p></div></article>';
+  }
+
+  function renderGrid(key, filter){
+    var grid = document.querySelector('[data-grid="' + key + '"]');
+    if(!grid) return;
+    var list = CHARACTERS[key] || [];
+    var q = (filter || "").trim().toLowerCase();
+    var shown = q ? list.filter(function(ch){
+      return ch.name.toLowerCase().indexOf(q) >= 0 || ch.desc.toLowerCase().indexOf(q) >= 0;
+    }) : list;
+
+    grid.innerHTML = shown.map(cardHTML).join("");
+    var empty = document.querySelector('[data-empty-for="' + key + '"]');
+    if(empty) empty.hidden = shown.length > 0;
+
+    var counter = document.querySelector('[data-count-for="' + key + '"]');
+    if(counter) counter.textContent = "· " + shown.length + (q ? " из " + list.length : "");
+  }
+
+  Object.keys(CHARACTERS).forEach(function(k){ renderGrid(k, ""); });
+
+  document.querySelectorAll('[data-search-for]').forEach(function(input){
+    input.addEventListener('input', function(){
+      renderGrid(input.getAttribute('data-search-for'), input.value);
+    });
+  });
+
+  var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
+
+  function show(id, moveFocus){
+    if(IDS.indexOf(id) < 0) id = 'all';
+    
+    if (DARK_TABS.indexOf(id) !== -1) {
+      document.body.classList.add('dark-theme');
+    } else {
+      document.body.classList.remove('dark-theme');
+    }
+
+    tabs.forEach(function(t){
+      t.setAttribute('aria-selected', t.id === 't-' + id ? 'true' : 'false');
+      t.setAttribute('tabindex', t.id === 't-' + id ? '0' : '-1');
+    });
+    IDS.forEach(function(i){
+      var p = document.getElementById(i);
+      if(p) p.hidden = (i !== id);
+    });
+    if(moveFocus){
+      var panel = document.getElementById(id);
+      if(panel) panel.focus({ preventScroll: false });
+    }
+  }
+
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){
+      var id = t.id.slice(2);
+      show(id, false);
+      try {
+        if(id === 'all'){
+          history.replaceState(null, '', location.pathname + location.search);
+        } else {
+          history.replaceState(null, '', '#' + id);
+        }
+      } catch(e){}
+      var panel = document.getElementById(id);
+      if(panel){
+        var top = panel.getBoundingClientRect().top + window.pageYOffset - 100;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    });
+
+    t.addEventListener('keydown', function(e){
+      var n = null;
+      if(e.key === 'ArrowRight') n = i + 1;
+      else if(e.key === 'ArrowLeft') n = i - 1;
+      else if(e.key === 'Home') n = 0;
+      else if(e.key === 'End') n = tabs.length - 1;
+      if(n === null) return;
+      e.preventDefault();
+      n = (n + tabs.length) % tabs.length;
+      tabs[n].focus();
+      tabs[n].click();
+    });
+  });
+
+  window.addEventListener('hashchange', function(){
+    show(location.hash.slice(1), true);
+  });
+  show(location.hash.slice(1), false);
+
+  var toTop = document.getElementById('toTop');
+  function onScroll(){
+    if(!toTop) return;
+    toTop.setAttribute('data-show', window.pageYOffset > 600 ? '1' : '0');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  if(toTop){
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+</body>
+</html>
